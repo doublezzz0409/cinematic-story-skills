@@ -47,6 +47,28 @@ If the actor moves through a room, plan where the window, lamp, or
 bounce will maintain readable facial light. Do not assume one fixed
 light will illuminate every face angle equally.
 
+
+### Exposure intent follows audience information
+
+After mapping the sources, identify:
+- **primary exposure target:** the face, action, prop, environmental anchor,
+  or overall scene information that must read most clearly;
+- **secondary protected information:** what must retain enough tonal detail
+  to remain understandable;
+- **permitted falloff:** non-essential areas that may naturally recede into
+  shadow, highlight, or defocus.
+
+Do not automatically expose every shot for the face. Protect facial detail
+when expression or identity carries essential information; protect an
+environmental feature or practical highlight when it is the primary
+information. The non-primary area may have less detail, but must not lose
+information the audience needs. Keep highlight and shadow transitions
+plausible and avoid unexplained global exposure pumping.
+
+Exposure intent does not move the light source. Keep the source map fixed
+unless a real source moves or the scene changes; subject/camera movement may
+change the surfaces and angles receiving that light.
+
 ## 5. Focus follows geometry
 
 If the subject moves toward or away from camera, focus distance changes.

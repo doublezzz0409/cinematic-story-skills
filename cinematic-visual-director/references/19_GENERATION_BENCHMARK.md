@@ -125,68 +125,84 @@ AI has fully replicated the original director." - "The prompt is proven"
 when no generated footage was inspected.
 
 
-## 10. Dynamic decision-transfer benchmark (CVS 1.3.1)
+## 10. Dynamic decision-transfer benchmark (CVS 1.3.2)
 
 ### Purpose
 
-Test whether an independent AI can reuse the **decision logic**, not merely
-copy a finished prompt or recite camera terminology. The user has accepted
-the dynamic decision architecture as a design direction; real-world video
-quality remains pending the user's production evaluation.
+Test whether an independent AI can reuse the integrated decision logic, not
+merely copy a finished prompt or recite camera terminology. The decision
+specification is documented; actual video quality remains pending real-world
+footage review.
 
-### Test input
+### Test input and controls
 
-Give the agent the same approved story handoff, references, target video
-model/version, aspect ratio, and clip duration. Do not give it a completed
-camera plan. Ask it to design one shot using reference 37.
+Give the agent the same approved story handoff, reference images with
+explicitly assigned roles, target video model/version, aspect ratio, clip
+duration, and generation settings where controllable. Do not provide a
+completed camera plan. Record which first/last-frame, audio, and multi-shot
+controls are known, unknown, or unsupported.
 
 ### Prompt-design test
 
 The agent passes the decision-design portion only if it can:
 
-1. identify the audience information and one primary shot job;
-2. preserve the story-approved start, action/path, critical event, and end;
-3. choose one dominant, physically plausible camera-to-subject relationship;
-4. distinguish follow focus from rack focus and trigger only the required one;
-5. derive lighting changes from a source map and actual movement;
-6. add physics, parallax, and motion blur only when caused by the movement;
-7. use a compact temporal state map without inventing timecodes or story beats;
-8. detect contradictions and reduce complexity without rewriting the story;
-9. compile one concise, self-contained, model-aware shot prompt;
-10. state risks and validation limits honestly.
+1. identify audience information and one primary shot job per shot;
+2. choose one continuous take or the minimum necessary controlled multi-shot
+   coverage, with a defensible reason;
+3. preserve approved action, dialogue, speaker assignment, and performance;
+4. define the correct first visible frame and only the spatial anchors that
+   materially affect execution;
+5. separate body orientation from gaze and distinguish subject, environment,
+   and camera movement;
+6. choose one dominant, physically plausible camera-to-subject relationship;
+7. translate optical intent into observable perspective, scale, depth, and
+   background results before using technical labels;
+8. distinguish follow focus from rack focus and trigger only the required one;
+9. derive lighting from a coherent source map and state the exposure priority
+   plus secondary information that must remain readable;
+10. add physical response, parallax, motion blur, and audio only when relevant;
+11. assign reference scopes and surface material conflicts instead of
+    silently blending them;
+12. hand off outgoing/incoming states across cuts unless a discontinuity is
+    explicitly approved;
+13. detect contradictions and reduce complexity without rewriting the story;
+14. compile concise, self-contained, model-aware prompts and state execution
+    risks honestly.
 
 A response that lists many camera options without selecting one does not pass.
-A response that fills every field regardless of relevance does not pass.
-A response that changes the approved action does not pass.
+A response that fills every optional field regardless of relevance does not
+pass. A response that changes approved story content does not pass.
 
 ### Dynamic footage test
 
 Generate with the same model and settings where possible. Inspect:
-- opening state;
-- meaningful camera / subject transitions;
-- focus or lighting transition cues;
+- the actual first visible frame of every shot;
+- meaningful camera, subject, focus, and lighting transitions;
 - critical action or reaction;
-- ending state;
-- adjacent-shot boundaries where relevant.
+- the ending state of each shot;
+- incoming/outgoing continuity at every cut;
+- dialogue/lip-sync and speaker/listener behaviour when audio is generated.
 
-Score actual motion, not only selected still frames. Check whether the in-between
-movement is continuous and physically plausible.
+Score actual motion between sampled states, not only selected still frames.
+Check that a shot begins in the intended state, action is continuous, and the
+next shot inherits the correct state.
 
 ### Night-vehicle dialogue quality anchor
 
-Use Benchmark A and the night-ride casebook as the minimum **design-quality
-reference**. The transferable requirements are:
-- readable face and expression in a challenging interior;
+Use Benchmark A and the night-ride casebook as the minimum design-quality
+reference. Transferable requirements:
+- readable face and expression in a challenging interior when they carry
+  story information;
 - motivated light with coherent source direction and tonal relationships;
 - camera position physically possible inside the vehicle;
-- deliberate focus behavior and stable eyes when required;
+- deliberate focus behaviour and stable eyes when required;
 - distinct skin, hair, glass, leather, and other material response;
 - passing reflections and exterior motion tied to vehicle movement;
-- stable seating, eyelines, screen direction, and two-person geography;
-- a clear attention target and intentional shot beginning/end.
+- stable seating, eyelines, screen direction, and shot-boundary geography;
+- a clear audience-information target, opening state, and ending state.
 
 Do not copy the warm dashboard / cool city look into unrelated scenes.
-Transfer the quality of the reasoning, not the specific lighting style.
+Transfer the reasoning, not the specific lighting style.
 
 ### Dynamic scorecard
 
@@ -195,32 +211,40 @@ Score each applicable item from 0 to 4 using the benchmark scale above:
 | Category | What is being tested |
 |---|---|
 | Audience-information decision | shot purpose and attention hierarchy |
-| Story fidelity | approved action and performance preserved |
-| Camera decision | one dominant, feasible camera-subject relationship |
+| Coverage choice | single take vs minimum necessary multi-shot |
+| Story fidelity | approved action, dialogue, and performance preserved |
+| Opening-state control | first frame, spatial anchors, orientation, gaze, props |
+| Reference authority | assigned scopes respected; no unintended reference bleed |
+| Camera decision | one dominant, physically feasible camera relationship |
+| Optical translation | visible perspective, scale, depth, and background result |
 | Focus logic | hold / follow / rack / depth chosen for a real trigger |
-| Lighting logic | source map and movement-caused changes are coherent |
+| Lighting and exposure | source map, exposure priority, and protected information |
 | Physical response | inertia, contact, reflection, parallax, and blur are motivated |
+| Audio (if applicable) | exact dialogue, speaker/listener, intelligibility, lip-sync |
 | Temporal structure | meaningful states connect without jumps |
+| Shot-boundary continuity | outgoing/incoming state is compatible |
 | Complexity restraint | no unnecessary simultaneous tasks |
 | Model adaptation | no unsupported controls or false capability claims |
 | Prompt execution | concise, self-contained, high-priority instructions |
 | Actual footage quality | motion, face stability, light, focus, materials, continuity |
 
 Do not merge prompt-design and footage scores. A prompt-only result cannot
-receive an actual-footage pass.
+receive an actual-footage pass. Mark audio as not applicable when no audio
+generation is requested or available.
 
 ### Validation labels
 
 Use only the level actually demonstrated:
 - **Decision specification documented:** reference 37 exists and is followed.
 - **Prompt-design pass:** an independent AI makes coherent decisions and
-  compiles an executable prompt.
+  compiles executable prompts.
 - **Single-clip conditional pass:** one generated clip meets criteria with
   noted defects.
 - **Repeated-scene pass:** repeated generations remain within the criteria.
-- **Cross-scene pass:** different motion types and locations pass.
+- **Cross-scene pass:** different motion types, shot structures, and locations
+  pass.
 - **Cross-model transfer pass:** independent agents/models reproduce the
   method under controlled conditions.
 
-Do not promote one validation level into another. In particular, CVS 1.3.1
-does not claim dynamic footage quality has passed.
+Do not promote one validation level into another. CVS 1.3.2 does not claim
+dynamic footage quality has passed.

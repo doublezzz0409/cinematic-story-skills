@@ -1,6 +1,6 @@
 # CINEMATIC VISUAL DIRECTOR
 
-## CVS 1.3.1 — Portable AI visual-director skill
+## CVS 1.3.2 — Portable AI visual-director skill
 
 CVS converts approved story material, scripts, and shot lists into coherent
 visual direction and copy-ready AI image/video prompts. It preserves the
@@ -21,7 +21,7 @@ information and neither may be reduced without damaging the image.
 
 Recommended path:
 
-`C:\AI_SKILLS\CINEMATIC_VISUAL_DIRECTOR_CVS_1.3.1\`
+`C:\AI_SKILLS\CINEMATIC_VISUAL_DIRECTOR_CVS_1.3.2\`
 
 Extract the entire ZIP. Do not copy only `SKILL.md`; references, templates,
 and examples are required.
@@ -46,7 +46,9 @@ Give the agent this instruction:
 
 If the platform supports native Skills, register this directory. If it only
 supports project instructions, add `SKILL.md` as the main instruction and
-retain the references as accessible knowledge files.
+retain the references as accessible knowledge files. When references are
+provided, assign each one a scope; do not let an identity, environment, or
+style reference control unrelated attributes. See reference 18.
 
 ## Minimum useful input
 
@@ -66,12 +68,12 @@ owns story facts and character behavior.
 1. Story director hands over an approved scene.
 2. Visual director maps audience information and routes the shot.
 3. Visual director routes static work by audience information, or routes
-   video through the six-step dynamic decision engine.
+   video through the existing six-step dynamic decision engine.
 4. For balanced static work, visual director reconciles portrait and
    environment passes into one camera/focus/light/exposure/spatial plan.
-5. For video, visual director maps approved movement, chooses one dominant
-   camera task, applies only triggered focus/light/physics responses, and
-   checks complexity.
+5. For video, the six decisions now include coverage choice, opening-frame
+   spatial anchoring, observable optical intent, conditional exposure/audio
+   responses, shot-boundary handoff, and scoped reference compilation.
 6. Visual director compiles the usable prompt.
 7. User generates the image or footage.
 8. Visual director diagnoses the actual output and proposes minimal repairs.
@@ -99,7 +101,7 @@ See `VERSION.md` for the change log. Chinese quick start: `QUICKSTART_ZH.md`.
 
 ## Dynamic video status
 
-CVS 1.3.1 makes the dynamic decision logic reusable through reference 37.
+CVS 1.3.2 makes the dynamic decision logic reusable through reference 37.
 The night-vehicle dialogue case is the minimum design-quality anchor for
 deliberate dynamic cinematography: readable faces, motivated light, feasible
 camera placement, intentional focus, distinct materials, motivated
@@ -109,3 +111,25 @@ night-car look.
 The decision specification is documented; actual video-generation quality,
 repeated-scene reliability, and cross-model transfer remain unvalidated until
 real footage and independent-agent tests are reviewed.
+
+
+## CVS 1.3.2 dynamic enhancement
+
+CVS 1.3.2 integrates six execution controls into the existing dynamic
+six-decision route; it does not add a second workflow:
+
+- D1: choose one continuous take or minimum necessary controlled multi-shot
+  coverage from audience information.
+- D2: lock the approved movement and the first visible frame's relevant
+  spatial relationships.
+- D3: choose one camera task and translate optical intent into observable
+  image results before model-specific wording.
+- D4: integrate exposure intent with the source map; handle dialogue/audio
+  only when applicable.
+- D5: verify physical feasibility, complexity, and outgoing/incoming
+  continuity states.
+- D6: scope every reference, surface material conflicts, and compile
+  model-aware prompts.
+
+The static character-first, environment-first, and balanced-static methods
+are retained. Dynamic video quality remains pending actual footage evaluation.

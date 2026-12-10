@@ -51,17 +51,29 @@ reasonably address it.
 
 
 ### Dynamic decision preflight (video)
-- audience information and one primary shot job are explicit;
-- approved subject movement has start, path/action, critical event if any,
-  and end state;
-- one dominant camera-to-subject relationship is selected;
+- sequence coverage is chosen for audience information: one feasible take or
+  the minimum necessary controlled multi-shot coverage;
+- each shot has one primary information job;
+- the first visible frame matches the approved starting state, including
+  required subjects/objects, spatial anchors, body orientation, gaze, and
+  relevant prop state;
+- reference images have explicit scopes; no reference controls unrelated
+  attributes by accident;
+- camera and optical design specify observable perspective, subject scale,
+  depth, and background relationship rather than relying on equipment labels;
+- one dominant, physically plausible camera task is selected per shot;
 - focus changes only when distance or audience attention creates a trigger;
-- lighting changes follow a mapped source and a physical movement/event;
+- source map and exposure priority serve the primary information while
+  protecting necessary secondary information;
+- lighting changes follow a mapped source and a real movement/event;
 - inertia, contact, parallax, and motion blur are included only when caused
   by the approved movement;
+- dialogue, speaker/listener behaviour, and audio are exact and synchronized
+  where the task and model support them;
+- outgoing and incoming states are compatible at each cut unless a deliberate
+  discontinuity is approved;
 - the temporal state map records only meaningful changes;
-- simultaneous demands pass the complexity gate;
-- the prompt is adapted to known target-model capabilities.
+- simultaneous demands pass the complexity gate and model adaptation is honest.
 
 ## 3. Post-generation rubric
 
@@ -81,15 +93,17 @@ Do not collapse all categories into one subjective score. A beautiful frame
 with a changed face or wrong action is not a pass.
 
 For video, inspect more than the hero frame. Sample:
-- the opening state;
-- every meaningful movement or focus/light transition;
+- the actual first visible frame of each shot;
+- every meaningful movement, focus, or lighting transition;
 - the critical action or reaction;
-- the ending state;
-- cut boundaries and adjacent shots where continuity matters.
+- the ending/outgoing state;
+- the incoming state immediately after each cut;
+- dialogue mouth movement and speaker/listener behaviour when audio is present.
 
 Check that motion between sampled states is coherent, not merely that the
-selected frames look attractive. A prompt-design pass cannot prove footage
-quality.
+selected frames look attractive. Confirm that references have not leaked
+unassigned background, pose, wardrobe, or framing into the result. A
+prompt-design pass cannot prove footage quality.
 
 ## 4. Defect taxonomy
 
@@ -171,6 +185,42 @@ Likely causes: missing state map, overloaded action, weak continuity anchors,
 or model limitation.
 Repair: preserve the approved action, define only meaningful temporal states,
 simplify simultaneous movement, and lock the shot-boundary state.
+
+### Opening-frame / spatial anchoring
+Symptoms: required subject appears late, unintended empty opening, wrong
+screen side, incorrect body orientation or gaze, misplaced prop, or
+impossible relation to a fixed landmark.
+Likely causes: opening state was omitted, screen position and physical
+position were conflated, gaze was not separated from body orientation, or
+the model lacked a stable spatial anchor.
+Repair: specify only the missing first-frame and spatial relationships.
+Do not add arbitrary exact measurements or rewrite the approved action.
+
+### Reference-scope bleed
+Symptoms: identity reference imports an unrelated background/pose, environment
+reference dictates an unwanted camera angle, style reference changes identity,
+or references are blended into an unintended hybrid.
+Likely causes: reference roles were not assigned or conflicting references
+were silently averaged.
+Repair: narrow each reference to its authorized attributes; if a material
+same-attribute conflict remains, ask for a priority rather than blending.
+
+### Shot-boundary reset
+Symptoms: character, gaze, hand, prop, vehicle, geography, or lighting state
+jumps at a cut.
+Likely causes: outgoing state was not handed to the next shot, or a deliberate
+time/axis change was not labelled.
+Repair: match the next incoming state to the previous outgoing state, or
+explicitly identify the approved discontinuity.
+
+### Dialogue / audio mismatch
+Symptoms: wrong character moves their mouth, listener appears to speak,
+extra dialogue appears, supplied words change, or ambience masks speech.
+Likely causes: speaker/listener roles or exact lines were not mapped, or the
+model lacks reliable audio/lip-sync support.
+Repair: restate the exact speaker and line, limit mouth movement to the
+speaker, clarify listener behaviour, reduce competing sound, or separate
+audio post-production when the model cannot execute it.
 
 ### Environment
 Symptoms: generic world, modern objects in period scene, flat background.

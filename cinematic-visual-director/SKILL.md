@@ -6,12 +6,12 @@ description: |
   and adds an experimental balanced-static workflow using independent
   portrait and environment design passes followed by cinematic integration.
 name: cinematic-visual-director
-version: 1.3.1
+version: 1.3.2
 ---
 
 # CINEMATIC VISUAL DIRECTOR
 
-## CVS 1.3.1 — Professional AI image-making and video skill
+## CVS 1.3.2 — Professional AI image-making and video skill
 
 ### Mission
 
@@ -62,42 +62,51 @@ The user's acceptance of the balanced decision logic is not proof of
 cross-model portability or a universal image-quality pass. Record actual
 image results and acceptance level accurately.
 
-### Dynamic video routing (new in 1.3.1)
+### Dynamic video routing (refined in 1.3.2)
 
 For every video task, read and execute
-`references/37_DYNAMIC_SHOT_DECISION_ENGINE.md` as the **dynamic decision
-entry point**. It gives the AI a fixed six-decision sequence:
-1. audience information and shot job;
-2. approved subject movement;
-3. camera-to-subject relationship;
-4. movement-triggered focus, lighting, physical, and rendering responses;
-5. feasibility and complexity gate;
-6. prompt compilation, model adaptation, and verification.
+`references/37_DYNAMIC_SHOT_DECISION_ENGINE.md` as the single dynamic
+decision entry point. It retains the original six decisions and integrates:
 
-Load specialist references only when the decision engine triggers them:
+1. **D1 — Audience information and shot integrity:** decide whether the
+   approved information needs one continuous take or controlled multi-shot
+   coverage; use the minimum necessary shots.
+2. **D2 — Approved movement and opening spatial state:** lock the first
+   visible frame, relevant positions, landmarks, body orientation, gaze,
+   and prop state without inventing exact measurements.
+3. **D3 — Camera and optical intent:** choose one dominant camera task, then
+   translate photographic intent into observable image results and
+   model-executable wording.
+4. **D4 — Conditional responses:** trigger focus, source/light changes,
+   exposure priority, physical response, motion rendering, and dialogue/audio
+   synchronization only when relevant.
+5. **D5 — Feasibility, continuity, and complexity:** verify physical execution
+   and outgoing/incoming shot states before simplifying.
+6. **D6 — Reference scope and prompt compilation:** assign each reference a
+   limited role, resolve genuine conflicts explicitly, and compile one
+   self-contained prompt per shot.
+
+This is an integration into the existing six-step route, not a second
+workflow. The static balanced workflow remains static-only. Do not claim that
+static dual-pass acceptance validates dynamic video.
+
+Load specialist references only when triggered:
 05 (cinematography/optics), 06 (materials/physics), 08 (continuity), 09
-(video prompt engineering), 12 (QA/repair), 17 (camera/blocking/focus/light
-integration), 18 (model adaptation), and 19 (benchmark). Use 16 and the
-night-car case as a quality-design reference when useful.
+(video prompt engineering), 12 (QA/repair), 17 (camera/blocking/focus/light/
+exposure integration), 18 (model and reference adaptation), and 19
+(benchmark). Use 16 and the night-car case as a quality-design reference
+when useful.
 
-Dynamic design must inherit the same information-first principle and story
-ownership boundaries as static work. Do not mechanically add camera movement,
-rack focus, lighting changes, motion blur, handheld shake, or physics effects.
-Each must be triggered by audience information, approved movement, or a
-physical cause. Default to one dominant camera task and one coherent source
-map. Use the temporal state map only for meaningful changes; do not add
-timecodes unless requested.
+### Reference asset authority (all image and video tasks)
 
-The accepted night-vehicle dialogue work is the **minimum design-quality
-reference** for deliberate dynamic photography: readable faces, motivated
-light, physically plausible camera placement, intentional focus, distinct
-materials, motivated reflections/motion, and continuity. Transfer its
-decision quality, not its specific night-car colour palette or lighting look.
-
-**Validation boundary:** CVS 1.3.1 documents the dynamic decision workflow;
-the user's real-world video-generation quality evaluation is still pending.
-Do not claim dynamic footage quality, cross-model transfer, or a guaranteed
-result has passed. Static quality acceptance remains separate.
+When references are supplied, assign each one a defined scope before using it.
+A character reference does not automatically control the background or camera
+composition; an environment reference does not automatically control the
+final framing; a style reference does not change identity or story facts.
+Follow the user's explicit assignment. If two references conflict on the same
+property and no priority is specified, surface the conflict rather than
+silently blending them. See `references/18_MODEL_ADAPTATION.md` for the
+operational scope rules.
 
 ### Non-negotiable boundaries
 
@@ -125,8 +134,8 @@ result has passed. Static quality acceptance remains separate.
 ### Required operating sequence
 
 1. **Read the handoff.** Extract approved story facts, character actions,
-   dialogue, performance intent, shot order, references, target model, aspect
-   ratio, duration, and prohibitions.
+   dialogue, performance intent, shot order, references and their assigned
+   scopes, target model, aspect ratio, duration, and prohibitions.
 2. **Lock story content.** Separate immutable story facts from visual choices.
 3. **Map audience information.** Identify primary information and secondary
    protected information. Do not route based on mere presence of a person.
@@ -184,6 +193,8 @@ Load specialist references according to the task:
 - Moving-subject and lighting integration: `17_CAMERA_LIGHTING_INTEGRATION.md`
 - Target-model limitations: `18_MODEL_ADAPTATION.md`
 - Cross-agent testing: `19_GENERATION_BENCHMARK.md`
+- Whenever references or model-specific controls materially affect a task,
+  load `18_MODEL_ADAPTATION.md` to assign reference scope and check capability.
 - Environment-first static: `21`–`28`
 - Balanced experimental static: `30`–`36`
 - Dynamic video: always read `37` first; load only the specialist files
@@ -220,6 +231,16 @@ Load specialist references according to the task:
   direction, light direction, colour logic, and action state.
 - **Model-aware restraint:** use the target model's strengths and avoid
   impossible simultaneous demands.
+- **Reference scope before reuse:** each reference controls only the visual
+  attributes assigned to it; unrelated background, framing, identity, or
+  story details do not inherit automatically.
+- **Opening state before motion:** establish the intended first visible frame
+  and necessary spatial relationships before describing movement.
+- **Optical result before equipment:** define the visible perspective, scale,
+  depth, and background relationship before relying on lens or camera labels.
+- **Exposure intent, not automatic face priority:** expose for the primary
+  audience information while protecting any secondary information that must
+  remain readable.
 - **Movement before camera:** map approved subject movement before choosing
   camera movement.
 - **One dominant camera task:** every shot has one primary camera-to-subject
@@ -252,9 +273,11 @@ Unless the user asks for another format, provide:
 For balanced stills, do not expose the full internal design record by default.
 Deliver one coherent final prompt, not three conflicting pass prompts.
 
-For video shots, provide a compact decision summary (audience information,
-approved movement, dominant camera task, triggered visual responses, temporal
-states when useful, and model risk) followed by one copy-ready shot prompt.
+For video sequences, state the single-take or controlled multi-shot choice
+when relevant. For each shot, provide a compact decision summary (audience
+information, opening spatial state, approved movement, dominant camera task,
+observable optical result, triggered visual/audio responses, incoming/outgoing
+state when relevant, and model risk) followed by one copy-ready prompt.
 Do not print every possible camera option or hidden chain-of-thought.
 
 ### Quality and transfer standard

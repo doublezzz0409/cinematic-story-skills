@@ -1,27 +1,36 @@
 # SHOT [ID] — [SHOT PURPOSE]
 
-**Narrative purpose:** [What this shot must communicate. Do not rewrite story.]
+**Audience information:** [What the audience must notice, understand, or feel.]
+
+**Opening frame:** [Who/what is visible at the first frame; intentional empty
+opening only when approved.]
+
+**Spatial anchor:** [Screen positions, fixed landmarks, camera side, body
+orientation, gaze target, relevant prop state. Use only what matters.]
+
+**Reference scope:** [Each reference and the attributes it controls, if any.]
 
 **Composition:** [Shot size, subject placement, foreground/background.]
 
-**Camera position:** [Physically possible location, height, viewing direction.]
+**Camera position and task:** [Physically possible location, height, viewing
+direction, one dominant movement, start and end.]
 
-**Camera movement:** [Locked / push / track / pan / tilt / handheld; direction,
-quality, start and end.]
-
-**Lens perspective:** [Approximate range only if useful; describe visible
-perspective and avoid distortion.]
-
-**Focus:** [Primary focus target; any single motivated focus transition.]
+**Optical intent / observable result:** [Subject scale, perspective, depth,
+background relation, distortion and focus result. Technical values only if
+useful and supported.]
 
 **Approved action:** [Exact story action supplied by story director.]
 
-**Dialogue / sound:** [Exact line, speaker, vocal intent, ambience.]
+**Focus:** [Primary target; hold/follow/rack/deeper focus and trigger.]
 
-**Lighting:** [Motivated source, direction, quality, face exposure, background.]
+**Lighting / exposure intent:** [Motivated source, direction, quality,
+primary exposure target, secondary information to protect.]
 
-**Materials and physics:** [Only the relevant materials and physical behavior.]
+**Dialogue / sound:** [Exact line, speaker, listener, ambience. Omit if absent.]
 
-**Continuity:** [Identity, wardrobe, prop state, geography, light direction.]
+**Materials and physics:** [Only relevant materials and physically caused
+responses.]
+
+**Incoming / outgoing state:** [Required continuity at shot boundaries.]
 
 **Avoid:** [Only high-risk failure modes for this shot.]

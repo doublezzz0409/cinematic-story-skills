@@ -1,117 +1,119 @@
 # SHOT DESIGN CARD
 
-> Use for each shot. For static images, omit the dynamic-only sections.
-> For video, make decisions in the order defined by `references/37_DYNAMIC_SHOT_DECISION_ENGINE.md`.
-> Do not force every field: include only information that affects this shot.
+> Use for each shot. For static images, omit dynamic-only sections.
+> For video, follow `references/37_DYNAMIC_SHOT_DECISION_ENGINE.md`.
+> This is a decision aid, not a form that must be fully completed. Include
+> only fields that materially affect the shot.
+
+## Sequence-level coverage (video only; decide once per sequence)
+
+- Coverage: single continuous take / controlled multi-shot
+- Why this is the minimum coverage that serves audience information:
+- Approved shot order (if multi-shot):
+- Target model's multi-shot / separate-clip support, if known:
 
 ## Shot identity
 
 - Shot ID:
 - Narrative purpose:
-- Primary audience attention:
+- Primary audience information:
 - Secondary information that must remain readable:
 
-## Dynamic decision summary (video only)
+## Opening frame and spatial anchor (video only; selective)
+
+- First visible frame: who/what is already visible?
+- Subject screen positions / physical relationships:
+- Fixed landmarks and foreground/middle/background:
+- Camera side / action axis:
+- Body orientation:
+- Gaze target (separate from body orientation):
+- Relevant hand / prop / vehicle state:
+- Intentional empty opening, if any:
+
+## Approved movement
+
+- Starting state:
+- Approved action / path / direction:
+- Critical event or contact, if any:
+- Ending state:
+- Distinguish subject / environment / camera movement:
+
+## Camera and optical intent
 
 - Primary shot job:
-- Story-approved movement (start → action/path → critical event → end):
 - Dominant camera-to-subject relationship:
-- Why this camera task serves the audience information:
-- Complexity risk / smallest simplification if needed:
-
-## Temporal state map (video only; no timecodes unless requested)
-
-Record only meaningful changes. Omit unused states. Each row states what changed since the previous state.
-
-| State | Subject / action | Camera / composition | Focus / light / physical response |
-|---|---|---|---|
-| S0 — Start | | | |
-| S1 — Change | | | |
-| S2 — Critical moment | | | |
-| S3 — End | | | |
-
-## Triggered visual responses (video only)
-
-Only include a response when a real trigger exists.
-
-- Focus: hold / follow focus / one motivated rack / deeper focus; trigger:
-- Lighting: fixed source map; movement-caused change, if any:
-- Physics: relevant inertia / contact / clothing / hair / vehicle response:
-- Motion rendering: relevant parallax / blur / camera micro-movement:
-- Untriggered systems that remain stable:
-
-## Blocking and geography
-
-- Character start position:
-- Character path / action:
-- Character end position:
-- Camera physical position:
-- Screen direction / axis:
-- Foreground / middle / background:
-
-## Camera
-
-- Shot size:
-- Camera height / side:
-- Lens perspective:
-- Movement start:
-- Movement path / direction:
-- Movement speed / quality:
-- Subject relationship (lead / follow / parallel / observe / mounted / other):
-- Movement end:
+- Camera physical position / height:
+- Starting and ending composition:
+- One dominant camera task and path:
+- Photographic intent:
+- Observable result (subject scale, perspective, depth, background relation):
+- Model-executable wording:
+- Lens / optical parameters only if useful and supported:
 
 ## Focus
 
 - Primary focus target:
-- Starting focus plane:
-- Destination focus plane, if rack focus:
-- Focus cue:
-- Required depth of field:
+- Hold / follow focus / rack focus / deeper focus:
+- Trigger and focus planes, if a transition is needed:
 - Why focus changes or remains stable:
 
-## Lighting
+## Lighting and exposure
 
-- Key source:
-- Fill / bounce:
-- Practical / environmental sources:
-- Direction and softness:
-- Face exposure priority:
-- Background exposure:
-- Dynamic light changes and their physical trigger:
+- Source map (location, direction, quality, colour relationship):
+- Primary exposure target:
+- Secondary information to protect:
+- Permitted falloff:
+- Movement-caused lighting changes, if any:
 
-## Materials and physical behavior
+## Physical and motion responses (only when triggered)
 
-- Critical materials:
-- Contact / compression:
-- Reflections / shadow:
-- Motion / inertia:
-- Only the physical responses visible at this shot scale:
+- Contact / compression / inertia:
+- Hair / clothing / vehicle response:
+- Reflection / shadow / parallax:
+- Motion blur / camera micro-movement:
+- Untriggered systems that remain stable:
 
-## Continuity
+## Dialogue and audio (only when applicable)
 
-- Identity:
-- Wardrobe:
-- Props:
-- Light direction:
-- Screen direction / eyeline:
-- Action state at end:
-- Required match to previous / next shot:
+- Exact supplied line and language:
+- Speaker:
+- Listener / approved listening reaction:
+- Mouth movement / lip-sync requirement:
+- Ambience and effects:
+- Target-model audio capability / uncertainty:
 
-## Model risk
+## Reference scope (when references are supplied)
+
+| Reference | Assigned authority | Explicitly out of scope |
+|---|---|---|
+| | | |
+
+- Conflict on the same attribute? If yes, explicit priority or director decision:
+
+## Shot-boundary handoff (multi-shot or continuation only)
+
+- Incoming state:
+- Outgoing state:
+- Next shot must inherit:
+- Intentional discontinuity, if approved:
+
+## Model risk and complexity gate
 
 - Target model / version:
-- Known or suspected limitation:
-- Unsupported controls to avoid claiming:
-- Likely failure:
-- Simplification if needed:
+- Known, unknown, or unsupported controls:
+- Main execution risk:
+- Smallest simplification if needed:
 
 ## Final prompt preflight
 
-- [ ] One primary audience-information target and shot job.
-- [ ] Story-approved action is unchanged.
+- [ ] Coverage serves audience information; no unnecessary cut or forced long take.
+- [ ] First visible frame matches the approved starting state.
+- [ ] Spatial anchors, body orientation, gaze, and props are correct where relevant.
+- [ ] Reference scopes are explicit and non-conflicting.
 - [ ] One dominant, physically plausible camera task.
-- [ ] Focus strategy is triggered by distance or attention, not decoration.
-- [ ] Lighting changes have a physical source or movement trigger.
-- [ ] Physics and motion rendering are included only when relevant.
-- [ ] Start and end states are coherent.
+- [ ] Optical intent is expressed as observable image results.
+- [ ] Focus and lighting changes have real triggers.
+- [ ] Exposure priority protects the required audience information.
+- [ ] Audio is exact and conditional, when applicable.
+- [ ] Shot-boundary state is compatible or intentional.
 - [ ] Prompt is concise, self-contained, and model-aware.

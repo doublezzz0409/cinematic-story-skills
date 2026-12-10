@@ -5,7 +5,7 @@
 | Skill | 版本 | 职责 | 规模 |
 |---|---|---|---|
 | [`story-director`](story-director/) | 2.1.0 | 故事导演：创意、结构、人物、关系、冲突、对白、表演 | 26 文件 |
-| [`cinematic-visual-director`](cinematic-visual-director/) | CVS 1.3.1 | 影像导演：机位、景别、焦距、构图、灯光、材质、视频提示词 | 70 文件 |
+| [`cinematic-visual-director`](cinematic-visual-director/) | CVS 1.3.2 | 影像导演：机位、景别、焦距、构图、灯光、材质、视频提示词 | 70 文件 |
 
 ## 设计理念
 
@@ -46,25 +46,34 @@ cinematic-visual-director/       → 读 SKILL.md
 - 证据标签：`[SOURCE]` / `[SYNTHESIS]` / `[HYPOTHESIS]`
 - 清单：`MANIFEST.json`（版本与文件 SHA-256）
 
-## cinematic-visual-director CVS 1.3.1
+## cinematic-visual-director CVS 1.3.2
 
 把已确认的故事素材、剧本、分镜转成连贯的视觉方向和可直接使用的 AI 图像/视频提示词。
 
 核心原则：**摄影机永远服务于观众需要接收的信息**，而不是机械地优先人物或环境。
 
-- 37 份参考规范：`references/`
-- 三套静态方法：character-first、environment-first、balanced（双通道）
-- 动态镜头决策引擎：`references/37_DYNAMIC_SHOT_DECISION_ENGINE.md`
-- 模板：`templates/`（镜头设计卡、提示词模板、QA 评分卡、连续性圣经）
-- 示例：`examples/`（含 5 张静态示例图）
+**1.3.2 的主要升级**：不新增第二套工作流，而是在原有**动态六决策**（D1–D6）中整合 6 项执行控制增强，强化「正确的摄影决策」到「可靠的视频模型执行」之间的桥接：
+
+| 决策 | 增强内容 |
+|---|---|
+| D1 镜头完整性 | 单镜头连续 vs 最小必要多镜头覆盖，按观众信息决定（是覆盖决策，非强制生成格式） |
+| D2 首帧与空间锚定 | 建立首可见帧、主体位置、地标、机位侧、身体朝向、视线、道具状态；用相对关系，不臆造精确尺寸 |
+| D3 光学意图转译 | 把摄影意图转成可观察的透视、主体比例、景深、背景结果，再转成模型可执行措辞；镜头型号只是辅助标签 |
+| D4 曝光意图与声音 | 选定主曝光目标与次要保护信息；对白/音频仅在已批准交接且模型支持时才处理 |
+| D5 镜头边界交接 | 比较出点/入点状态，只保留相关空间、动作、视线、道具、车辆、灯光锚点 |
+| D6 参考图权限 | 每张参考图只控制其被分配的属性；同属性真冲突要显式暴露，不静默混合 |
+
+**保留不变**：character-first 静态方法、environment-first 工作流（refs 21–28）、balanced 双通道静态工作流（refs 29–36）、信息优先的摄影机原则、双导演职责边界、夜间车辆案例与 5 张静态示例图、动态六决策架构与复杂度门禁。
+
+主要变更文件：`SKILL.md`、`references/37_DYNAMIC_SHOT_DECISION_ENGINE.md`（15.4→21.9 KB）、`references/09_VIDEO_PROMPT_ENGINEERING.md`、`references/12_QUALITY_ASSURANCE_AND_REPAIR.md`、`references/05/08/17/18/19`、三个提示词模板、`VERSION.md`。
 
 ## 版本状态与边界
 
 **story-director 2.1.0** 是在 2.0.0 基础上完成的能力融合版本。已完成文件结构、引用、清单和 ZIP 完整性检查；
 **跨模型盲测仍待执行**，因此不宣称不同模型已被证明能稳定复现相同质量。2.0.0 原始压缩包应作为历史基线保留。
 
-**CVS 1.3.1** 保留了已验证的 character-first / environment-first 静态方法与 balanced 静态工作流，
-新增可复用的动态镜头决策引擎；**动态视频质量仍待真实素材评估**。
+**CVS 1.3.2** 记录了一套更完整的动态执行控制方法。这**不等于生成视频质量已通过验证**——
+真实素材、重复场景可靠性、跨场景表现和跨模型迁移在实测前均属未验证。静态验收结论独立成立，不因本次发布重开。
 
 两个包都借鉴公开创作经验与专业编剧/摄影知识整理而成，不声称复现任何创作者的未公开私人工作流或个人审美直觉。
 story-director 中用户提供的补充实践材料在 `SOURCES.md` 中单独标注来源性质与验证边界，不误归因于 Foyege。

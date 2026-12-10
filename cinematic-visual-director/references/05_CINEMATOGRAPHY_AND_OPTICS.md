@@ -49,6 +49,30 @@ interpretation vary. Do not request a very wide lens close to faces unless
 distortion is intended. Do not claim a focal length guarantees a specific
 look.
 
+
+### Optical intent before equipment
+
+When a shot's perspective or depth relationship matters, decide the visible
+result before naming equipment:
+
+1. **Intent:** intimate portrait, natural facial proportion, environmental
+   context, compressed background, strong foreground separation, or multiple
+   readable depth planes.
+2. **Observable result:** camera-to-subject distance, subject scale in frame,
+   perspective relationship, foreground/background size relationship,
+   background compression, depth-of-field behaviour, and acceptable
+   distortion.
+3. **Execution language:** use camera position and framing first; add a
+   focal-length or aperture range only when it materially clarifies the
+   result and is useful to the target model.
+
+Perspective is governed primarily by camera position. Focal length changes
+field of view and framing from that position. Do not use lens numbers as
+substitutes for specifying distance, perspective, or composition. Do not
+invent exact view angles or optical values to create false precision. If the
+target model cannot reliably control a technical parameter, describe the
+observable image result instead.
+
 ## 6. Depth of field
 
 Use shallow depth of field when isolating a face, reducing a distracting
