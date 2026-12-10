@@ -1,0 +1,7 @@
+# Environment-first still prompt template
+
+Replace bracketed items, remove irrelevant clauses. Do not send placeholders, analysis, QA fields, camera moves or unsupported settings to the image model.
+
+[Single still photograph or cinematic frame of exact approved setting and moment; aspect ratio only if useful]. [Required subject and primary environmental anchor; people permitted or explicit empty scene]. Viewed from [physically plausible camera position, height, direction], with [framing and natural perspective]. [Near, middle and distant spatial relationships, scale and recognizable features]. Keep [primary anchor and necessary secondary planes] clearly resolved with [appropriate depth and natural distance falloff]. [Motivated sources, directions, local effects and exposure anchor; preserve meaningful highlight and shadow gradation]. [Distinct visible materials and scale-specific textures]. [Justified medium, atmospheric depth, reflections/transmission and colour relationships]. [If a character is present, reference mapping and identity/face quality appropriate to scale]. [Targeted exclusions for known risks only].
+
+Use V3.1 quality principles without mechanically repeating the full baseline. Keep photographic character natural; avoid uniform artificial sharpness, smeared structures, fake texture, indiscriminate glow and grade. Preserve explicitly approved scene style rather than forcing night, rain, haze, grain or teal-orange.
