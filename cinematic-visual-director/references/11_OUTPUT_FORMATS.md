@@ -72,3 +72,17 @@ unless clearly marked. Do not add timecodes unless requested. Do not invent
 file names or reference paths. Do not claim generated footage has passed QA
 before seeing it. Preserve exact dialogue. Use headings and shot IDs to make
 long prompts navigable.
+
+## H. Actual image/video creation
+
+When the user asks for an actual image or video and a supported generator is
+available, execute generation rather than returning only a prompt. The visual
+plan should still be made before tool execution. Use the target tool's actual
+controls and limitations; do not invent unsupported parameters or claim a
+result before it exists. If the generator is unavailable, state the limitation
+and provide the requested model-aware prompt or design.
+
+For an open brief, the visual director may first deliver a compact concept
+choice (subject/moment, scene anchor, composition logic, and main photographic
+approach) when user approval is useful. Do not force a separate approval round
+for routine decisions or when the user has already authorized direct creation.

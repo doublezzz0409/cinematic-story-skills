@@ -1,12 +1,19 @@
 # CINEMATIC VISUAL DIRECTOR
 
-## CVS 1.3.2 — Portable AI visual-director skill
+## CVS 1.4.0 — Independent AI visual-director skill
 
-CVS converts approved story material, scripts, and shot lists into coherent
-visual direction and copy-ready AI image/video prompts. It preserves the
-accepted character-first and environment-first static methods, the tested
-balanced-static workflow, and adds a reusable dynamic shot decision engine.
-Dynamic video quality remains pending real-world footage evaluation.
+CVS is a working visual director for AI still images and dynamic video. It can
+originate a visual concept from an open brief or character/world request, carry
+out world-aware scene and production design, direct photography and
+performance capture, adapt the design to a target model, and diagnose actual
+generated results. It also collaborates with Story Director Skill 2.2.0 through
+ACT-A/B/C, VIS, SRC, and ISSUE-S/V/I/M.
+
+CVS 1.4.0 preserves the original 1.3.2 photographic knowledge, character-first
+and environment-first static methods, experimental balanced-static workflow,
+dynamic six-decision engine, model adaptation, QA/repair, examples, templates,
+and bundled images. The 1.3.2 source versions of every modified file are
+archived under `provenance/CVS_1.3.2_originals/`.
 
 ## Core principle
 
@@ -21,7 +28,7 @@ information and neither may be reduced without damaging the image.
 
 Recommended path:
 
-`C:\AI_SKILLS\CINEMATIC_VISUAL_DIRECTOR_CVS_1.3.2\`
+`C:\AI_SKILLS\CINEMATIC_VISUAL_DIRECTOR_CVS_1.4.0\`
 
 Extract the entire ZIP. Do not copy only `SKILL.md`; references, templates,
 and examples are required.
@@ -30,19 +37,17 @@ and examples are required.
 
 Give the agent this instruction:
 
-> Read `SKILL.md` first and follow its role boundaries, routing, and operating
-> sequence. Read `references/20_VISUAL_PRIORITY_ROUTER.md` and the governing
-> information principle in reference 29. Preserve the accepted character-first
-> and environment-first standards. If both the person and environment carry
-> essential audience information in a static image, use the experimental
-> balanced workflow in references 30–36: complete the portrait design pass,
-> complete the environment design pass, reconcile them into one physically
-> coherent camera/focus/light/exposure plan, compile one unified prompt, and
-> score portrait, environment, and integration separately. Do not treat the
-> passes as separate image layers or claim compositing unless actually done.
-> Do not change approved story actions, gaze, dialogue, or character intent.
-> Report actual generation results honestly and distinguish decision-logic
-> acceptance from image-quality and cross-model validation.
+> Read `SKILL.md` first. You are an independent AI visual director, not only
+> a prompt compiler. If given an open brief or a character/world request, use
+> reference 38 to research the world, choose a distinctive scene and visual
+> concept, then route through the existing character-first, environment-first,
+> or balanced-static engine. For story-driven video, read references 37 and 39:
+> preserve approved story facts and ACT-A/B, design ACT-C only within its
+> semantic boundaries, and own VIS. Use the existing six-decision dynamic
+> engine; do not create a second video workflow. When an image/video generator
+> is available and the user asks for the actual result, create it. Otherwise
+> provide the requested prompt or plan. Preserve the V3.1 baseline and report
+> actual generation and cross-model validation honestly.
 
 If the platform supports native Skills, register this directory. If it only
 supports project instructions, add `SKILL.md` as the main instruction and
@@ -52,32 +57,39 @@ style reference control unrelated attributes. See reference 18.
 
 ## Minimum useful input
 
-- character names and identity references;
-- approved location, time, and world facts;
-- shot order and shot content;
-- exact actions, dialogue, gaze, and performance intent;
-- continuity locks and prohibited changes;
-- target image/video model, if known;
-- aspect ratio and resolution/duration constraints, if known.
+An open visual brief can begin with only a subject/character, desired
+experience, world or reference, and any non-negotiable constraints. The visual
+director should make the remaining visual choices independently.
 
-The visual director owns photography and visual execution. The story director
-owns story facts and character behavior.
+For story-directed video, useful handoff information includes:
+- approved characters and identity/wardrobe reference scopes;
+- world, location, time, and environmental facts;
+- scene/shot order and audience-information purpose;
+- exact actions, dialogue, speaker, listener intent, and ACT-A/B/C where used;
+- continuity locks, prohibited changes, and unresolved story questions;
+- target image/video model, aspect ratio, duration, and generation constraints.
+
+The story director owns story facts and character meaning. The visual director
+owns visual concepts, world-aware production design, photography, VIS, model
+adaptation, and visual QA.
 
 ## Recommended working loop
 
-1. Story director hands over an approved scene.
-2. Visual director maps audience information and routes the shot.
-3. Visual director routes static work by audience information, or routes
-   video through the existing six-step dynamic decision engine.
-4. For balanced static work, visual director reconciles portrait and
-   environment passes into one camera/focus/light/exposure/spatial plan.
-5. For video, the six decisions now include coverage choice, opening-frame
-   spatial anchoring, observable optical intent, conditional exposure/audio
-   responses, shot-boundary handoff, and scoped reference compilation.
-6. Visual director compiles the usable prompt.
-7. User generates the image or footage.
-8. Visual director diagnoses the actual output and proposes minimal repairs.
-9. Story director checks story fidelity; overall director approves.
+The loop is adaptive rather than mandatory:
+
+1. Identify whether the input is an open brief, story handoff, reference-led
+   request, or generated result.
+2. For open briefs, originate the visual concept and research the world when
+   needed. For story handoffs, lock approved story facts and semantic meaning.
+3. Route still images through character-first, environment-first, or the
+   existing experimental balanced-static method.
+4. Route video through the existing dynamic six-decision engine, integrating
+   visual storytelling and performance capture when the scene requires it.
+5. Generate the requested image/video when a suitable tool is available, or
+   deliver the requested prompt/design artifact.
+6. Inspect actual outputs, diagnose root causes, and apply minimal repairs.
+7. In story-directed work, return story-impacting questions to the story
+   director and preserve the ACT/VIS and S/V/I/M boundaries.
 
 ## Validation
 
@@ -95,13 +107,22 @@ and cross-model tests before making portability claims.
   formats.
 - `examples/`: worked visual-design cases and bundled visual anchors.
 - `package_manifest.json`: file inventory and SHA-256 integrity hashes.
+- `provenance/`: original 1.3.2 source hashes, exact snapshots of modified
+  source files, and the source-preservation report.
 
 See `VERSION.md` for the change log. Chinese quick start: `QUICKSTART_ZH.md`.
 
 
 ## Dynamic video status
 
-CVS 1.3.2 makes the dynamic decision logic reusable through reference 37.
+CVS 1.4.0 retains the dynamic decision logic in reference 37 and integrates
+visual storytelling, action flow, dialogue/listener performance, and the
+Story Director 2.2 interface through reference 39. The dynamic decision
+specification is documented; actual video-generation quality, repeated-scene
+reliability, and cross-model transfer remain unvalidated until real footage
+and independent-agent tests are reviewed.
+
+CVS 1.3.2 makes the original dynamic decision logic reusable through reference 37.
 The night-vehicle dialogue case is the minimum design-quality anchor for
 deliberate dynamic cinematography: readable faces, motivated light, feasible
 camera placement, intentional focus, distinct materials, motivated
@@ -133,3 +154,23 @@ six-decision route; it does not add a second workflow:
 
 The static character-first, environment-first, and balanced-static methods
 are retained. Dynamic video quality remains pending actual footage evaluation.
+
+## CVS 1.4.0 capability additions
+
+- Independent visual concept creation from open briefs, character names,
+  identity references, worlds, and desired audience experience.
+- Canon-aware world research and concise, distinctive scene/art direction.
+- Visual storytelling and performance capture integrated into the existing
+  dynamic six-decision engine, not a second workflow.
+- Story Director 2.2.0 compatibility: ACT-A/B/C, VIS, SRC, ISSUE-S/V/I/M,
+  selective L1/L2/L3 diagnosis, and approval boundaries.
+- A/B/C visual-capability benchmark definitions for reverse understanding,
+  independent creation, and dual-director collaboration.
+
+## Validation boundary
+
+The package and its source preservation have been checked. The A/B/C
+cross-model tests and new actual-footage tests have **not** been run as part of
+this release. CVS 1.4.0 must not be described as having passed cross-model
+transfer or general dynamic-video quality evaluation until independent models
+and actual generated outputs are reviewed.

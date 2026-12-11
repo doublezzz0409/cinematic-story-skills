@@ -9,7 +9,30 @@ Do not output a hidden chain-of-thought transcript. Perform the analysis
 internally and provide a concise decision summary: chosen approach,
 visible reason, important assumption, and known risk.
 
-## 2. Decision sequence
+## 2. Visual concept before technical decisions (CVS 1.4.0)
+
+The twelve photographic decisions below remain the operational camera engine.
+For an open visual brief, first use reference 38 to establish a visual concept;
+for a story-driven sequence, use reference 39 to discover the visual
+opportunities supported by the approved story. Then execute the decisions
+below.
+
+Before selecting a camera setup, make one clear choice about:
+- the viewer's primary experience or information;
+- the subject and most revealing moment;
+- the environment or spatial relationship that makes the image specific;
+- one or two visual anchors that deserve attention;
+- whether a visual motif is genuinely supported by the story (optional).
+
+A concept is not a decorative slogan. It must change a visible decision:
+scene choice, composition, action capture, camera relationship, light, focus,
+or the way information is revealed. If it changes none of these, omit it.
+
+Do not present a long list of unranked camera ideas. Choose the strongest
+coherent direction, state the key reason and risk, and then use the existing
+engine. Keep the final prompt concise.
+
+## 3. Decision sequence
 
 ### Decision 1 --- What must the audience notice?
 
@@ -114,7 +137,7 @@ Check the target model's known limits. If uncertain, use clear visible
 outcomes and avoid claiming unsupported precision. Simplify simultaneous
 camera, focus, and action demands when necessary.
 
-## 3. Decision matrix
+## 4. Decision matrix
 
   -----------------------------------------------------------------------
   Scene need        Camera approach   Focus approach    Lighting priority
@@ -147,7 +170,7 @@ camera, focus, and action demands when necessary.
                                                         contrast
   -----------------------------------------------------------------------
 
-## 4. Contradiction checks
+## 5. Contradiction checks
 
 Before writing the prompt, look for: - shallow focus while requiring
 several depth planes sharp; - camera movement in opposite directions; -
@@ -160,7 +183,7 @@ established; - "no extras" combined with a populated crowd instruction.
 
 Resolve visual contradictions. Escalate story contradictions.
 
-## 5. Output from the engine
+## 6. Output from the engine
 
 Provide only a compact summary such as:
 

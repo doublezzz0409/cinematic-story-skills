@@ -30,6 +30,13 @@
 - Relevant hand / prop / vehicle state:
 - Intentional empty opening, if any:
 
+## Story behaviour contract (only when supplied / consequential)
+
+- ACT-A | Required story behaviour and result:
+- ACT-B | Semantic invariants to preserve:
+- ACT-C | Micro-performance space within A/B:
+- Semantic change that would require story approval:
+
 ## Approved movement
 
 - Starting state:
@@ -38,7 +45,7 @@
 - Ending state:
 - Distinguish subject / environment / camera movement:
 
-## Camera and optical intent
+## VIS — Camera and optical intent
 
 - Primary shot job:
 - Dominant camera-to-subject relationship:

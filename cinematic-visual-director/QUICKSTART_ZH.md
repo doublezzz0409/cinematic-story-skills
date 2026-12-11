@@ -1,4 +1,4 @@
-# CVS 1.3.2 中文快速使用说明
+# CVS 1.4.0 中文快速使用说明
 
 ## 一、版本能力
 
@@ -38,20 +38,21 @@
 
 解压整个 ZIP，建议路径：
 
-`C:\AI_SKILLS\CINEMATIC_VISUAL_DIRECTOR_CVS_1.3.2\`
+`C:\AI_SKILLS\CINEMATIC_VISUAL_DIRECTOR_CVS_1.4.0\`
 
 支持原生 Skill 的平台可注册整个目录。其他 AI 平台至少要能读取 `SKILL.md`、相关 `references/` 和 `templates/`。只告诉远程 AI 一个本地路径，并不代表它能访问文件。
 
 ## 五、给其他 AI 的启动指令
 
 ```text
-你现在担任影像质量导演。先完整读取 SKILL.md 和 references/20_VISUAL_PRIORITY_ROUTER.md。
-严格遵守最高原则：摄影机服务于观众需要接收的信息。
-保留人物优先与环境优先两套已验收标准。若人物和环境都承载不可牺牲的信息，则启用实验性平衡档位：先读取并执行 references/31_DUAL_PASS_PORTRAIT_DESIGN.md，独立建立人物质量契约；再执行 references/32_DUAL_PASS_ENVIRONMENT_DESIGN.md，独立建立环境质量契约；然后执行 references/33_CINEMATIC_INTEGRATION_PASS.md，统一为一套物理可信的摄影机、焦点、景深、光源和曝光方案；最后依照 references/34_BALANCED_PROMPT_COMPILER.md 编译成一份完整提示词，并使用 references/35_BALANCED_QA_AND_REPAIR.md 独立验收人物、环境和整合质量。
-两个设计 Pass 不是两张图片，不要声称进行了图层合成。不得改变故事导演批准的动作、视线、表情、对白和人物意图。不要暴露隐藏思考链，只交付决策摘要、可执行提示词和必要验收结果。区分决策逻辑认可、提示词通过、单图通过、跨场景通过和跨模型迁移通过。
+你现在担任 CVS 1.4.0 AI 影像导演。先读取 SKILL.md、references/01_ROLE_AND_BOUNDARIES.md、references/02_DIRECTORIAL_DECISION_WORKFLOW.md 和 references/20_VISUAL_PRIORITY_ROUTER.md。
+你不只是提示词编译器。用户只给角色名、人物参考图、世界观、地点或氛围时，你要主动形成视觉构想；需要时读取 references/38_VISUAL_CREATIVE_DIRECTION_AND_WORLD_RESEARCH.md 研究世界观并选择有辨识度的场景。
+静态图仍使用人物优先、环境优先或实验性平衡模式，不得为了统一架构而合并它们。平衡模式只有在人物与环境都承载不可牺牲的信息时才使用，并保留原有双 Pass 和独立 QA。
+视频仍只使用 references/37_DYNAMIC_SHOT_DECISION_ENGINE.md 的六决策引擎。涉及人物互动、动作、对白、视觉揭示或视觉母题时，同时读取 references/39_VISUAL_STORYTELLING_AND_PERFORMANCE.md。对接 Story Director 2.2.0 时严格区分 ACT-A/B/C 与 VIS，保护语义不变量，不擅自改变故事事实。
+用户要求生成图片/视频且有可用生成工具时，执行实际生成；用户只要提示词或设计时，交付对应内容。保留 V3.1 质量基准，提示词短而高信息密度，不为了提亮而过度补光。不要暴露隐藏思考链，只交付关键决策、可执行结果和真实风险。区分规则设计通过、提示词通过、实际图像/视频通过和跨模型迁移通过。
 ```
 
-## 六、本次新增文件
+## 六、CVS 1.3.2 已有新增资产（1.4.0 原样保留）
 
 | 文件 | 作用 |
 |---|---|
@@ -182,3 +183,25 @@ D6：明确每张参考图的权限范围，处理真实冲突，编译每镜头
 
 静态人物优先、环境优先和平衡静态体系保持原样。动态六步决策规范已经
 整合增强，但实际视频生成质量、重复生成稳定性和跨模型迁移仍需实测。
+
+## 十一、CVS 1.4.0：独立视觉创作能力
+
+1.4.0 不再把“故事导演已经交付完整分镜”作为唯一入口。用户可以只给出角色名、人物参考图、世界观、地点、氛围或创作目标，影像导演需要主动完成视觉构想、场景选择、世界研究、构图与摄影决策，再进入原有静态或动态引擎。
+
+- **开放式视觉需求：** 读取 `references/38_VISUAL_CREATIVE_DIRECTION_AND_WORLD_RESEARCH.md`，独立决定画面值得表现什么，并在必要时研究原作/世界观。
+- **世界观场景：** 不要把人物放进通用背景。准确提炼建筑、环境、材质、道具和空间语言；场景模块短、聚焦、有辨识度。
+- **故事驱动视频：** 保留原有 `references/37_DYNAMIC_SHOT_DECISION_ENGINE.md` 六决策引擎；涉及人物互动、动作、对白、视觉母题时，同时读取 `references/39_VISUAL_STORYTELLING_AND_PERFORMANCE.md`。
+- **双导演接口：** 对接 Story Director 2.2.0 的 ACT-A/B/C、VIS、SRC、ISSUE-S/V/I/M。ACT-C 是微观表演执行，不是摄影机权限；VIS 才是影像导演的视觉表达空间。
+- **实际生成：** 用户要求生成图片且有可用图像工具时，直接生成；用户要求视频且有可用视频工具时，执行支持的生成流程。用户只要提示词时才只交付提示词。
+
+## 十二、《只是构图》案例经验
+
+`examples/just_composition_v2_visual_case.md` 记录原始故事事实、后续视觉发现、12镜头方案、手机与定时拍摄连续性、实际生成反馈及其证据边界。
+
+可迁移的经验包括：摄影机不只是记录动作；镜头之间价值互补；固定机位可以让人物自己改变画面关系；双人互动的重要瞬间不应机械拆碎；动作和对白要有自然的开始、发展、反应与结束。
+
+用户在该项目中报告：去掉时间码、按约30秒片段生成后，分镜、人物动作和对白表现有所改善。这是项目观察，不是所有模型都应删除时间码的普遍规则。
+
+## 十三、CVS 1.4.0 验证状态
+
+A/B/C 测试方案已经写入 `references/19_GENERATION_BENCHMARK.md`，分别验证逆向理解、独立视觉创作、双导演协作。**本版本尚未完成跨模型盲测，也没有宣称动态视频质量已通过。** 必须以独立模型的实际生成结果和人工评价作为最终证据。

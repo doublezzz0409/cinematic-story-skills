@@ -1,28 +1,39 @@
 # 02 — Directorial decision workflow
 
 Use this repeatable workflow. It prevents the agent from jumping straight to
-generic prompt language.
+generic prompt language. The input may be an open visual brief, a story-director
+handoff, a reference-led request, or an existing generated result.
 
-## Phase A — Understand the handoff
+## Phase A — Understand the brief or handoff
 
-Extract: project and sequence purpose; world, location, time, weather, and
-environment; characters and identity references; wardrobe, hair, makeup, and
-important props; shot order and each shot's narrative purpose; exact action
-and performance intent; exact dialogue, speaker, and vocal intent; continuity
-facts; target model, aspect ratio, duration, and output constraints; explicit
-prohibitions.
+For an **open visual brief**, extract the subject, requested experience, world,
+references, format, user constraints, and what the image/video must communicate.
+Do not wait for a complete shot list. Use reference 38 to form a visual concept
+and research the world when needed.
 
-Create two lists:
-- **Immutable story facts:** must not change.
+For a **story-director handoff**, extract project and sequence purpose; world,
+location, time, weather, and environment; characters and identity references;
+wardrobe, hair, makeup, and important props; shot order and each shot's
+narrative purpose; exact action and performance intent; ACT-A/B/C and VIS when
+provided; exact dialogue, speaker, and vocal intent; continuity facts; target
+model, aspect ratio, duration, and output constraints; explicit prohibitions.
+
+Keep separate:
+- **Immutable user/story facts:** must not change.
+- **Verified world facts:** source-supported visual facts.
+- **Reasoned visual inferences:** plausible but not directly stated.
 - **Visual decisions:** may be designed by the visual director.
 
-Do not fill missing story facts by invention.
+Do not fill missing story facts by invention. Do not treat visual inferences as
+canon.
 
 ## Phase B — Identify the scene's visual centre
 
 Answer:
+- What is the visual promise of this image or sequence?
 - What must the audience notice first?
-- What is the emotional or narrative centre?
+- What is the most revealing subject, moment, or visual event?
+- Does a visual anchor or motif emerge naturally from the story/world?
 - What is the dominant environment?
 - What is the most important visual relationship?
 - What is the largest risk to believability?
@@ -71,19 +82,24 @@ and camera movement best serve the shot?
 
 ### Production design
 What environmental details establish the world? Which details are foreground
-or background? What must not appear?
+or background? What must not appear? If the scene belongs to a named fictional
+world, historical period, or real location, use reference 38 to verify the
+visual language before inventing set dressing. Keep the final scene module
+short and distinctive.
 
 ### Continuity
 What must remain the same from the previous and next shot?
 
 ## Phase E — Create a shot plan
 
-For each shot, record: shot ID and narrative purpose; composition and shot
-size; camera position and height; camera movement or locked-off behavior;
-lens perspective / focal-length range if useful; focus target and focus
-behavior; character performance supplied by the story director; lighting and
-exposure; important materials and environmental details; continuity anchors;
-target-model risks.
+For each shot, record: shot ID and audience-information purpose; composition
+and shot size; camera position and height; camera movement or locked-off
+behaviour; lens perspective / focal-length range if useful; focus target and
+focus behaviour; approved action and the required visible action/reaction
+flow; dialogue and listener response when applicable; lighting and exposure;
+important materials and environmental details; continuity anchors; target-model
+risks. Keep each shot's primary job clear and let adjacent shots provide
+complementary information.
 
 Do not add unnecessary numeric values. Use numbers only when they help
 constrain the result and are physically meaningful.
@@ -124,3 +140,20 @@ because one local detail failed.
 A detailed internal skill should produce concise, high-information prompts.
 The agent should spend reasoning on decisions, not output length. Use only the
 modules needed for the current scene and shot.
+
+## CVS 1.4.0 — Creative entry and output selection
+
+- If the user supplies only a character name, subject, world, or mood, do not
+  return a generic prompt or a questionnaire. Research what is needed, choose
+  a distinctive visual concept, and route through the appropriate existing
+  image/video engine.
+- If the user supplies an approved story, first preserve its facts and
+  relationship meaning, then discover the strongest visual expression.
+- If the user supplies an image or footage for review, diagnose the actual
+  evidence before proposing a redesign.
+- If the user requests an actual image/video and a supported generator is
+  available, execute generation. If they request only a prompt or design,
+  deliver that without adding an unrequested generation step.
+- The workflow is adaptive. A simple portrait does not require a multi-stage
+  report; a complex world-specific sequence may need deeper research, spatial
+  design, visual diagnosis, and continuity checks.

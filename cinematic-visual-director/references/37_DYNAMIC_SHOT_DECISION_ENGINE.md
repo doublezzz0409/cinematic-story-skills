@@ -345,6 +345,87 @@ uncertainty rather than pretending the control is guaranteed.
 **Decision output:** a compact decision summary, scoped reference map, one
 copy-ready prompt per shot, and known execution risks.
 
+## Visual-storytelling and performance integration (CVS 1.4.0)
+
+This section strengthens D1–D4; it does not add a seventh decision or a
+separate workflow. Load reference 39 when the scene depends on relationship
+interaction, a key action, dialogue, a visual reveal, or a sequence-level
+visual motif.
+
+### D1 — Discover the visual event, not just the shot label
+
+Alongside the primary audience-information target, ask what the audience must
+see happen: a discovery, a shared reaction, a change in distance, an action
+result, a spatial reveal, or a final visual payoff. Let the shot's primary job
+serve that event. Adjacent shots should provide complementary information;
+not every shot needs to be spectacular or independently memorable. A two-shot
+may be more valuable than alternating close-ups when the action and response
+must be read together. A locked camera may be more expressive than camera
+movement when the characters' own movement changes the composition.
+
+A visual motif is optional. If one emerges naturally, let it evolve and pay
+off without repeating it mechanically or allowing it to overwhelm the
+characters.
+
+### D2 — Preserve semantic behaviour and capture its full process
+
+When the story handoff provides ACT-A/B/C:
+- preserve ACT-A's required behaviour, initiator/recipient, order, and result;
+- preserve ACT-B's intent, initiative, consent/refusal, information state,
+  emotional direction, relationship meaning, and required end state;
+- design ACT-C only within those invariants;
+- keep VIS decisions independent and visual-director-owned.
+
+Map the relevant action flow: starting state, trigger, initiation, development,
+other character's reception/reaction, resolution, and ending state. Include
+only the stages that materially affect the scene. The purpose is to make the
+action continuous and readable, not to multiply gestures. Separate subject
+movement from camera movement and environment movement.
+
+If ACT labels are absent, infer only what the approved handoff supports. If a
+micro-action would change initiative, consent, information, intimacy, or
+relationship meaning, classify it as a story/hand-off issue and request
+approval rather than adding it silently.
+
+### D3 — Make camera choices serve the relationship and action
+
+Choose whether the audience needs to observe both people together, follow one
+person, discover a detail, or witness a spatial change. Keep a shared frame
+when simultaneous reactions are the information. Let the characters change
+the frame when their movement is the story. Use close-ups when they add
+information that cannot be read in the shared frame; do not fragment a single
+relational event into decorative inserts. Every shot still has one primary
+camera task and one coherent camera-to-subject relationship.
+
+### D4 — Capture dialogue as interaction, not recitation
+
+When dialogue is approved, preserve exact wording, language, speaker, order,
+and story-approved listener behaviour. Make the speaker's delivery and the
+listener's reception readable where the shot requires them. Use natural
+phrase rhythm, pauses, emphasis, breath, and reaction timing only where
+motivated by the character and moment. Do not make every line equally
+emotional, fast, slow, or emphatic. Do not compress dialogue to fit a nominal
+paper duration if it destroys natural delivery; surface the conflict and
+recommend a production solution.
+
+### Timing and segmentation
+
+The temporal state map remains preferred to arbitrary timecodes. Do not add
+hard timecodes by default. Use meaningful action states and shot boundaries;
+estimate duration only when the user or production workflow requires it. If
+the user selects segmented generation, organize the sequence around those
+actual segments and preserve their incoming/outgoing states. The 《只是构图》
+case records one user-observed improvement after removing timecodes and
+generating in approximately 30-second sections; it is a case observation, not
+a universal rule.
+
+### Review focus
+
+When inspecting generated video, judge the motion between states: initiation,
+continuity, contact, listening, reaction, resolution, and the next state. Do
+not award a motion pass because a few sampled frames look attractive. Preserve
+successful performance and visual decisions when repairing a local defect.
+
 ## Temporal state map: check meaningful changes, not arbitrary timecodes
 
 Use this only when it helps explain motion. Do not force all four states.

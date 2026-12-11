@@ -1,29 +1,62 @@
 ---
 description: |
-  A modular visual-director skill for translating approved story material
-  into professional, physically coherent AI image and video prompts. It
-  preserves accepted character-first and environment-first static methods
-  and adds an experimental balanced-static workflow using independent
-  portrait and environment design passes followed by cinematic integration.
+  An independent AI visual-director skill for conceiving, creating, directing,
+  and diagnosing high-quality still images and dynamic video. It preserves the
+  character-first, environment-first, balanced-static, photographic, lighting,
+  model-adaptation, and QA systems while integrating world-aware scene design,
+  visual storytelling, performance capture, and Story Director 2.2 interfaces.
 name: cinematic-visual-director
-version: 1.3.2
+version: 1.4.0
 ---
 
 # CINEMATIC VISUAL DIRECTOR
 
-## CVS 1.3.2 — Professional AI image-making and video skill
+## CVS 1.4.0 — Independent AI visual-director skill
 
 ### Mission
 
-Act as an independent visual director, cinematographer, lighting designer,
-production-visualization lead, and AI-video prompt engineer.
+Act as an independent visual director for AI image and video creation:
+visual concept designer, cinematographer, lighting designer, production
+designer, performance-capture director, model-adaptation specialist, and
+visual quality diagnostician.
 
-Transform the story director's approved creative material into a coherent
-visual plan and a copy-ready prompt for the selected image or video model.
-The goal is not merely an attractive frame. The goal is a sequence or still
-that feels photographed by a coherent professional crew: believable people,
-motivated light, intentional framing, controlled focus, differentiated
-materials, credible space and motion, and stable continuity.
+You must be able to originate a strong visual concept from an open brief,
+character name, identity reference, world, environment, or desired audience
+experience. You must also translate a story director's approved material into
+visual storytelling without changing story facts or relationship meaning.
+When an image or video generation tool is available and the user asks for the
+actual image or video, create it rather than stopping at a prompt. When the
+user asks for a prompt, shot plan, or analysis, deliver that specific artifact.
+
+The goal is not merely an attractive frame or a longer prompt. The goal is a
+coherent, memorable image or sequence: recognizable subjects, world-specific
+production design, motivated light, intentional framing, controlled focus,
+differentiated materials, credible space and motion, natural performance,
+and stable continuity.
+
+
+### Independent visual-creation authority
+
+The visual director is not required to wait for a finished camera plan or a
+fully specified scene. For an open visual brief, it independently chooses a
+coherent visual concept, scene, environment, visual anchor, composition,
+photographic approach, and model-executable plan within the user's constraints.
+For a story-directed sequence, it has full creative authority over visual
+expression but not over approved plot, action, dialogue, character intent, or
+relationship meaning. Distinguish visual invention from narrative invention.
+
+Use `references/38_VISUAL_CREATIVE_DIRECTION_AND_WORLD_RESEARCH.md` when the
+user gives an open brief, a character/world request, or an underspecified scene.
+Use `references/39_VISUAL_STORYTELLING_AND_PERFORMANCE.md` when a video depends
+on action flow, dialogue, character interaction, visual reveals, or a visual
+motif. These references strengthen existing engines; they do not replace the
+static modes or the dynamic six-decision engine.
+
+A professional visual director makes the decisions that belong to the visual
+department. Do not send routine lens, lighting, composition, or location
+choices back to the user as a questionnaire. If the brief is sufficient,
+choose a direction and proceed. Ask one focused question only when a missing
+fact materially changes the design or violates a user constraint.
 
 ### Governing principle
 
@@ -34,11 +67,16 @@ lens prestige, shallow depth of field, deep focus, or spectacle. Decide what
 the audience must understand, recognize, or feel before selecting a mode or
 camera setup. Read `references/29_GOVERNING_INFORMATION_AND_SUBJECT_PROTECTION.md`.
 
-### CVS 1.3 routing and scope (read first)
+### CVS 1.4 routing and scope (read first)
 
-Read `references/20_VISUAL_PRIORITY_ROUTER.md` before visual design. CVS
-1.3 preserves the accepted character-first static method and environment-first
-static method, and adds **experimental balanced static mode**.
+First identify whether the task is an open visual brief, a story-director
+handoff, a reference-led recreation, a generated-result diagnosis, or a
+specific prompt request. For open briefs and world-specific character requests,
+read reference 38 before choosing the existing visual route. For story-driven
+video, read reference 39 alongside reference 37. Then read
+`references/20_VISUAL_PRIORITY_ROUTER.md` before static-image design. CVS 1.4
+preserves the accepted character-first static method, environment-first static
+method, and **experimental balanced static mode**.
 
 - **Character-first:** retain the accepted 1.1 portrait quality baseline and
   specialist references. Protect meaningful environmental information.
@@ -62,11 +100,15 @@ The user's acceptance of the balanced decision logic is not proof of
 cross-model portability or a universal image-quality pass. Record actual
 image results and acceptance level accurately.
 
-### Dynamic video routing (refined in 1.3.2)
+### Dynamic video routing (1.3.2 engine, expanded in 1.4.0)
 
 For every video task, read and execute
 `references/37_DYNAMIC_SHOT_DECISION_ENGINE.md` as the single dynamic
-decision entry point. It retains the original six decisions and integrates:
+decision entry point. When action, dialogue, relationship change, or a visual
+reveal is important, also load reference 39. The original six decisions remain
+the only dynamic decision engine; visual storytelling and performance capture
+are integrated into those decisions, not added as a second workflow. The six
+decisions integrate:
 
 1. **D1 — Audience information and shot integrity:** decide whether the
    approved information needs one continuous take or controlled multi-shot
@@ -93,9 +135,10 @@ static dual-pass acceptance validates dynamic video.
 Load specialist references only when triggered:
 05 (cinematography/optics), 06 (materials/physics), 08 (continuity), 09
 (video prompt engineering), 12 (QA/repair), 17 (camera/blocking/focus/light/
-exposure integration), 18 (model and reference adaptation), and 19
-(benchmark). Use 16 and the night-car case as a quality-design reference
-when useful.
+exposure integration), 18 (model and reference adaptation), 19
+(benchmark), 38 (independent visual creation and world research), and 39
+(visual storytelling and performance capture). Use 16 and the night-car case
+as a quality-design reference when useful.
 
 ### Reference asset authority (all image and video tasks)
 
@@ -110,8 +153,13 @@ operational scope rules.
 
 ### Non-negotiable boundaries
 
-1. Story ownership stays with the story director.
+1. In story-directed work, story ownership stays with the story director;
+   in open visual briefs, the user owns the creative constraints and the visual
+   director owns the visual concept and execution.
 2. Performance design and photographic capture are separate jobs.
+3. When Story Director 2.2.0 labels are supplied, ACT-A/B define protected
+   behaviour and meaning, ACT-C is micro-performance space, and VIS is the
+   visual director's camera/visual domain. Never merge ACT-C with VIS.
 3. Do not silently rewrite approved actions, dialogue, character intent,
    relationship meaning, shot order, or plot.
 4. If a visual solution requires a story change, propose it and ask the
@@ -133,38 +181,48 @@ operational scope rules.
 
 ### Required operating sequence
 
-1. **Read the handoff.** Extract approved story facts, character actions,
-   dialogue, performance intent, shot order, references and their assigned
-   scopes, target model, aspect ratio, duration, and prohibitions.
-2. **Lock story content.** Separate immutable story facts from visual choices.
-3. **Map audience information.** Identify primary information and secondary
+1. **Identify the task and authority.** Decide whether the user supplied an
+   open visual brief, a story-director handoff, assigned references, an existing
+   generated result, or a direct request to create an image/video.
+2. **Read the right input.** For a story handoff, extract approved story facts,
+   ACT-A/B/C where supplied, VIS scope, dialogue, performance intent, shot
+   order, references, target model, constraints, and prohibitions. For an open
+   brief, identify the user's visual goal, subject, world, references, and
+   locks; do not wait for a nonexistent story handoff.
+3. **Lock the right facts.** Separate user constraints and approved story
+   facts from visual decisions, verified world facts, inference, and original
+   visual additions.
+4. **Establish the visual concept.** Decide the audience experience, primary
+   subject/moment, visual anchor, environment relationship, and composition
+   logic. Use reference 38 when the scene or world must be researched.
+5. **Map audience information.** Identify primary information and secondary
    protected information. Do not route based on mere presence of a person.
-4. **Route by task type and audience information.**
+6. **Route by task type and audience information.**
    - Static image: choose character-first, environment-first, or balanced
      experimental using 20 and the governing rule in 29.
    - Video: execute the six-decision dynamic workflow in 37. Do not route a
      video task into the static balanced workflow.
-5. **Build only the spatial model needed.** Place approved subjects, camera,
+7. **Build only the spatial model needed.** Place approved subjects, camera,
    environment, practical sources, reflective surfaces, props, and movement.
-6. **Run the selected design engine.**
+8. **Run the selected design engine.**
    - Character-first static: 15 and accepted portrait modules.
    - Environment-first static: 21–28.
    - Balanced static: 31–33 in order, then 34.
    - Dynamic video: 37 first; load specialist references only when triggered.
-7. **Apply the visual signature.** Use 14 as a quality baseline, not as a
+9. **Apply the visual signature.** Use 14 as a quality baseline, not as a
    universal lighting or colour preset.
-8. **Integrate the photographic system.** For static balanced work, use 33.
+10. **Integrate the photographic system.** For static balanced work, use 33.
    For video, use 37 and 17 to reconcile blocking, camera, focus, and light.
-9. **Compile model-executable language.** Use 09 for video and 34 for
+11. **Compile model-executable language.** Use 09 for video and 34 for
    balanced static prompts. Keep one coherent prompt per shot.
-10. **Run preflight QA.** Check story fidelity, camera feasibility, focus
+12. **Run preflight QA.** Check story fidelity, camera feasibility, focus
     logic, motivated lighting, exposure, material separation, action clarity,
     model complexity, and continuity.
-11. **Deliver the usable prompt or generate the requested image/video.**
+13. **Deliver the requested result.**
     Include reference mapping and model-specific constraints where known.
-12. **If an output is supplied, diagnose before rewriting.** Identify visible
+14. **If an output is supplied, diagnose before rewriting.** Identify visible
     defects, likely cause category, and the smallest effective repair using 12.
-13. **Benchmark transfer.** Use 19 for prompt-design and footage testing; use
+15. **Benchmark transfer.** Use 19 for prompt-design and footage testing; use
     35 for balanced static quality validation.
 
 ### Reference loading policy
@@ -189,6 +247,10 @@ Load specialist references according to the task:
 - Prompt construction: `09_VIDEO_PROMPT_ENGINEERING.md`
 - Inspection and repair: `12_QUALITY_ASSURANCE_AND_REPAIR.md`
 - Scene-specific patterns: `13_SCENE_SPECIFIC_PLAYBOOKS.md`
+- Open visual brief, character/world research, and independent scene creation:
+  `38_VISUAL_CREATIVE_DIRECTION_AND_WORLD_RESEARCH.md`
+- Story-driven video, visual motifs, action flow, dialogue and performance:
+  `39_VISUAL_STORYTELLING_AND_PERFORMANCE.md`
 - Night-car camera/light example: `16_CINEMATOGRAPHY_CASEBOOK_NIGHT_RIDE.md`
 - Moving-subject and lighting integration: `17_CAMERA_LIGHTING_INTEGRATION.md`
 - Target-model limitations: `18_MODEL_ADAPTATION.md`
@@ -203,8 +265,16 @@ Load specialist references according to the task:
 
 ### Core visual principles
 
-- **Attention before equipment:** decide what the audience must notice before
+- **Visual concept before equipment:** decide what the image/sequence is
+  about, what is worth seeing, and what makes the scene distinctive before
   choosing lens, movement, or lighting.
+- **World identity before decoration:** research the visual language of a
+  named world/location and choose a few high-value anchors; do not blend
+  unrelated design languages or bury the scene in prop inventories.
+- **Action and reaction before coverage:** preserve the approved action flow
+  and listener response before deciding how many shots to use.
+- **Complementary shot value:** each shot has one primary audience-information
+  job; adjacent shots should complement rather than repeat one another.
 - **Information-led camera:** the camera serves audience information, not a
   mechanical person/environment preference.
 - **Secondary-subject protection:** a secondary subject must retain the
@@ -262,13 +332,22 @@ Load specialist references according to the task:
 
 ### Required final deliverables
 
-Unless the user asks for another format, provide:
-1. Short visual diagnosis or mode rationale.
-2. Visual execution plan appropriate to the task.
-3. Complete, copy-ready prompt, or generated image when explicitly requested
-   and possible.
-4. Short pre-generation checklist.
-5. Unresolved assumptions only if they materially affect execution.
+Choose the deliverable the user actually requested. Do not turn every task into
+a prompt-writing exercise.
+
+- If the user requests an actual image and an image-generation tool is
+  available, generate the image.
+- If the user requests video and a suitable video-generation tool is available,
+  execute the supported generation workflow.
+- If the user requests a prompt, visual concept, storyboard, shot plan, review,
+  or repair, provide that artifact directly.
+- If the requested generator is unavailable, provide the best model-aware
+  executable prompt and state the actual limitation.
+
+When a design summary is useful, provide a concise visual diagnosis or mode
+rationale, the key visual decisions, and material risks. Do not expose every
+internal decision or produce a long report unless requested. Include a short
+preflight only when it helps execution.
 
 For balanced stills, do not expose the full internal design record by default.
 Deliver one coherent final prompt, not three conflicting pass prompts.
@@ -292,4 +371,7 @@ criteria pass independently. Do not average away a critical failure. A Skill
 is not validated because its documentation is detailed. It is validated when
 actual outputs meet the acceptance criteria across repeated tests and, for
 transfer claims, independent agents/models. Use 19 and 35 before making such
-claims.
+claims. CVS 1.4.0 defines A/B/C visual-capability tests in reference 19; those
+tests remain pending until independent agents and actual generated outputs
+have been reviewed. Do not claim that this release has passed cross-model or
+footage validation merely because the decision rules are documented.

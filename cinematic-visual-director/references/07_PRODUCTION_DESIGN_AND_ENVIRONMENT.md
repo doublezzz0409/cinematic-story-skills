@@ -81,3 +81,24 @@ props period-appropriate? Does the space have believable dimensions? Are
 objects placed for a reason? Are use marks selective and credible? Does the
 environment support the action? Does light interact with the environment? Is
 background detail competing with the characters?
+
+## CVS 1.4.0 — World research and distinctive scene selection
+
+For a named fictional world, canon location, historical period, real place, or
+recognizable cultural environment, use reference 38 before committing to
+specific architecture, props, costume language, or environmental details.
+Research the visual system rather than merely collecting lore: architecture,
+construction, spatial scale, circulation, materials, age/wear, dressing,
+landscape, climate, practical sources, and recurring visual forms. Separate
+verified facts, observed references, reasoned inference, and original additions.
+
+When the user gives only a character name or identity reference, the visual
+director may choose a suitable location from the character's world. The chosen
+scene must fit the character's identity and setting; do not place the character
+in a generic attractive background or blend unrelated franchises and design
+languages. A reference image controls only its assigned scope.
+
+Keep the final scene description short and focused: one strong environmental
+anchor, a few high-value supporting details, relevant materials/wear, and a
+coherent source/atmosphere relationship. Do not turn production design into a
+long inventory of every object in the location.

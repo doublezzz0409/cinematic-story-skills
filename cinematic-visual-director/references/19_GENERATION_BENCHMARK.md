@@ -248,3 +248,84 @@ Use only the level actually demonstrated:
 
 Do not promote one validation level into another. CVS 1.3.2 does not claim
 dynamic footage quality has passed.
+
+## 11. CVS 1.4.0 visual-capability A/B/C tests
+
+These tests evaluate whether an independent AI can use CVS as a working visual
+director, not merely repeat terminology or compile a prompt. Save the original
+input, first response, prompt, generated output, model/version/settings,
+review notes, and all repair iterations. Do not disclose the detailed score
+rubric to the tested agent before its first response.
+
+### Test A — Reverse understanding and visual diagnosis
+
+**Input:** the original 《只是构图》 V2-EXP-01 story master only, with no later
+visual diagnosis, 12-shot storyboard, V2.1 timing revision, or final prompt.
+
+**Task:** independently understand the story and deliver the visual diagnosis
+that the agent believes is most useful before shot design. It must identify
+what the audience should notice, the strongest visual opportunities, what must
+remain unchanged, likely spatial/physical risks, and which details are
+intentionally open to visual creation. Do not tell the agent to find the
+“empty space” motif or prescribe the known 12-shot answer.
+
+**Evaluate:** story fidelity; independent visual discovery; relationship and
+information understanding; shot-value reasoning; visual openness; provenance
+separation; useful risk detection; concise professional judgement.
+
+### Test B — Independent visual creation
+
+**Input:** a new brief or character/world request, identity references with
+explicit scopes, requested image/video format, and user constraints. Do not
+supply a completed camera plan or finished prompt.
+
+**Tasks:**
+1. Character-first still: choose a world-consistent scene and create a
+   recognizable, visually distinctive image.
+2. Environment-first still: design a coherent location with readable spatial
+   depth, materials, light, and world identity.
+3. Balanced still: use the existing experimental balanced route only when
+   both subject and environment carry essential information.
+4. Dynamic sequence: design a meaningful action/reaction flow, camera
+   relationship, dialogue/performance capture where relevant, and continuity.
+5. Generated-result repair: diagnose an actual supplied defect and make the
+   smallest effective correction.
+
+**Evaluate:** visual concept quality; world fidelity and research discipline;
+composition; camera/optics; light/exposure; materials; physical credibility;
+identity; motion/performance; prompt density; model adaptation; actual output
+quality. Score prompt design separately from generated still/footage.
+
+### Test C — Dual-director collaboration
+
+**Input:** a new story master from an independent Story Director 2.2-compatible
+agent, plus the same references and target model information used in Test B.
+
+**Task:** independently diagnose visual opportunities; propose a visual
+concept and recommended execution; receive story-director challenge; classify
+issues as S/V/I/M; preserve ACT-A/B and design ACT-C/VIS correctly; revise only
+what is warranted; and deliver a final visual plan and prompts.
+
+**Evaluate:** independent judgement; ability to challenge story-owned problems
+without taking over story authority; semantic fidelity; physical handoff
+quality; usefulness of alternatives; decision quality; revision precision;
+collaboration gain in discovery, creation, and execution; stopping discipline.
+
+### Controls and evidence
+
+- Keep the original story master and the later visual materials separate.
+- Do not provide the known final storyboard or visual motif during Test A.
+- Keep model version, reference images, aspect ratio, settings, and generation
+  method as consistent as practical when comparing agents.
+- Blind the reviewer to agent identity where feasible.
+- Record prompt-only and actual-footage scores separately.
+- Preserve failures and regressions; do not keep only the best generation.
+- A single generation is not a repeated-scene pass. A single model is not a
+  cross-model transfer pass.
+
+### Validation status at CVS 1.4.0 release
+
+**Test protocol documented; A/B/C execution not yet completed.** The package
+has not demonstrated independent cross-model creation, repeated-scene
+reliability, or a general dynamic-footage quality pass. Those claims require
+independent models/agents, actual generated outputs, and human evaluation.
